@@ -48,10 +48,10 @@ module WineBouncer
 
     ###
     # Returns all auth scopes from an protected endpoint.
-    # [ nil ] if none, otherwise an array of [ :scopes ]
+    # An empty array if none, otherwise an array of scopes.
     ###
     def auth_scopes
-      return *nil unless auth_strategy.has_auth_scopes?
+      return [] unless auth_strategy.has_auth_scopes?
       auth_strategy.auth_scopes
     end
 
