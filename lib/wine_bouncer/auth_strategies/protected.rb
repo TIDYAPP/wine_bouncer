@@ -37,7 +37,7 @@ module WineBouncer
         (nil_authorizations? || !!endpoint_authorizations) && scope_keys?
       end
 
-      # if false or nil scopes are entered the authorization should be skipped.
+      # `oauth2 false` skips the authorization. `oauth2 nil` does not: it asks for the default scopes.
       # nil_authorizations? is used to check against the legacy hash.
       sig { returns(T::Boolean) }
       def scope_keys?

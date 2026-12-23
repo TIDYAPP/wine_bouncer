@@ -47,6 +47,11 @@ module Api
       { hello: 'default oauth2 dsl' }
     end
 
+    oauth2 nil
+    get '/oauth2_dsl_nil_scope' do
+      { hello: 'nil oauth2 dsl' }
+    end
+
     oauth2 false
     get '/unprotected_endpoint' do
       { hello: 'public oauth2 dsl' }

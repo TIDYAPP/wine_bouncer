@@ -4,15 +4,18 @@
 module WineBouncer
   module AuthStrategies
     class Default < ::WineBouncer::BaseStrategy
+      # `oauth2 false` makes the scopes [false], and leaves the endpoint public.
       sig { override.returns(T::Boolean) }
       def endpoint_protected?
-        !!endpoint_authorizations
+        authorizations = endpoint_authorizations
+        !!authorizations && T.cast(authorizations[:scopes], T.nilable(ScopeList)) != [false]
       end
 
       sig { override.returns(T::Boolean) }
       def has_auth_scopes?
         authorizations = endpoint_authorizations
         !!authorizations &&
+            endpoint_protected? &&
             authorizations.key?(:scopes) &&
             !T.cast(authorizations[:scopes], ScopeList).empty?
       end

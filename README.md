@@ -134,7 +134,7 @@ You can protect an endpoint by calling `oauth2` method with optional scopes in f
 Behaviour of the authentication can be customized by selecting an authentication strategy. The following authentication strategies are provided in the gem.
 
 #### Default
-The default strategy only authenticates endpoints which are annotated by the `oauth2` method. Un-annotated endpoints still can be accessed without authentication.
+The default strategy only authenticates endpoints which are annotated by the `oauth2` method. Un-annotated endpoints still can be accessed without authentication, and so can endpoints annotated with `oauth2 false`.
 
 #### Swagger
 

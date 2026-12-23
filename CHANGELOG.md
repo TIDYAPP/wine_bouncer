@@ -4,6 +4,8 @@ Changelog
 ## Unreleased
 
 * Added Sorbet signatures, and `sorbet-runtime` as a dependency. A value of the wrong type now raises a `TypeError`: a strategy has to inherit from `WineBouncer::BaseStrategy`, which is now abstract, and `OAuthUnauthorizedError` and `OAuthForbiddenError` only take a Doorkeeper error response.
+* `oauth2 false` makes an endpoint public under the default strategy, as it does under the protected strategy. It used to raise an error on each request.
+* `WineBouncer.config` is now private, as intended. Use `WineBouncer.configuration` to read the configuration, and `WineBouncer.configure` to change it.
 
 ## 1.0.4
 

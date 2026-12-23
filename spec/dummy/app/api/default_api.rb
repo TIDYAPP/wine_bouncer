@@ -60,6 +60,11 @@ module Api
     get '/oauth2_dsl_multiple_scopes' do
       { hello: 'oauth2 dsl multiple scopes' }
     end
+
+    oauth2 false
+    get '/unprotected_endpoint' do
+      { hello: 'public oauth2 dsl' }
+    end
   end
 
   class DefaultApiUnderTest < Grape::API

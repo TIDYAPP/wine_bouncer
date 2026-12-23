@@ -80,8 +80,6 @@ module WineBouncer
     config
   end
 
-  private_class_method
-
   ###
   # Returns a new configuration or existing one.
   ###
@@ -89,4 +87,5 @@ module WineBouncer
   def self.config
     @config ||= Configuration.new
   end
+  private_class_method :config
 end
