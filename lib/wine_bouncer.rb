@@ -1,5 +1,7 @@
+# typed: strong
 # frozen_string_literal: true
 
+require 'sorbet-runtime'
 require 'grape'
 require 'doorkeeper'
 require 'wine_bouncer/version'

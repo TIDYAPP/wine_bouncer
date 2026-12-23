@@ -3,6 +3,8 @@ Changelog
 
 ## Unreleased
 
+* Added Sorbet signatures, and `sorbet-runtime` as a dependency. A value of the wrong type now raises a `TypeError`: a strategy has to inherit from `WineBouncer::BaseStrategy`, which is now abstract, and `OAuthUnauthorizedError` and `OAuthForbiddenError` only take a Doorkeeper error response.
+
 ## 1.0.4
 
 * [#78](https://github.com/antek-drzewiecki/wine_bouncer/pull/78): Grape support for 1.2.x. Thank you @eitoball

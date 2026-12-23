@@ -11,23 +11,25 @@ Gem::Specification.new do |spec|
   spec.homepage      = 'https://github.com/antek-drzewiecki/wine_bouncer'
   spec.license       = 'MIT'
 
-  spec.files         = `git ls-files -z`.split("\x0")
+  # The type definitions in sorbet/ are only for working on the gem.
+  spec.files         = `git ls-files -z`.split("\x0").reject { |f| f.start_with?('sorbet/') }
   spec.executables   = spec.files.grep(%r{^bin/}) { |f| File.basename(f) }
   spec.test_files    = spec.files.grep(%r{^(test|spec|features)/})
   spec.require_paths = ['lib']
 
   spec.add_runtime_dependency 'grape', '>= 0.10'
   spec.add_runtime_dependency 'doorkeeper', '>= 1.4', '< 6.0'
+  spec.add_runtime_dependency 'sorbet-runtime'
 
   spec.add_development_dependency 'railties'
   spec.add_development_dependency 'bundler'
-  spec.add_development_dependency 'rake', '~> 11.0'
-  spec.add_development_dependency 'rspec-rails', '~> 3.5.0'
-  spec.add_development_dependency 'factory_bot', '~> 4.8'
+  spec.add_development_dependency 'rake', '>= 11.0'
+  spec.add_development_dependency 'rspec-rails', '>= 3.5'
+  spec.add_development_dependency 'factory_bot', '>= 4.8'
   spec.add_development_dependency 'generator_spec', '~> 0.9.0'
   spec.add_development_dependency 'sqlite3'
-  spec.add_development_dependency 'database_cleaner', '~> 1.6'
-  spec.add_development_dependency 'rubocop', '0.58.2'
+  spec.add_development_dependency 'database_cleaner', '>= 1.6'
+  spec.add_development_dependency 'rubocop', '~> 1.93'
   spec.add_development_dependency 'yard', '~> 0.9.16'
   spec.add_development_dependency 'simplecov'
 end

@@ -39,6 +39,15 @@ module ApiHelper
   end
 end
 
+module EndpointHelper
+  # The signatures only take a real endpoint, so the double has to say that it is one.
+  def endpoint_double
+    instance_double(Grape::Endpoint).tap do |endpoint|
+      allow(endpoint).to receive(:is_a?) { |type| Grape::Endpoint <= type }
+    end
+  end
+end
+
 def orm_name
   orm = Doorkeeper.configuration.orm
   [:mongoid2, :mongoid3, :mongoid4].include?(orm.to_sym) ? :mongoid : orm
@@ -58,6 +67,7 @@ RSpec.configure do |config|
 
   config.include FactoryBot::Syntax::Methods
   config.include ApiHelper, type: :api
+  config.include EndpointHelper
 
   config.use_transactional_fixtures = false
 
