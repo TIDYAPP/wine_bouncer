@@ -40,6 +40,22 @@ describe ::WineBouncer::AuthStrategies::Default do
       klass.api_context = context_double
       expect(klass.endpoint_protected?).to eq(false)
     end
+
+    it 'returns false when the only scope is false.' do
+      context_double = endpoint_double
+      allow(context_double).to receive(:options) { { route_options: { auth: { scopes: [false] } } } }
+      klass.api_context = context_double
+      expect(klass.endpoint_protected?).to eq(false)
+    end
+
+    it 'returns true when the context has no scopes.' do
+      [{}, { scopes: [] }].each do |auth|
+        context_double = endpoint_double
+        allow(context_double).to receive(:options) { { route_options: { auth: auth } } }
+        klass.api_context = context_double
+        expect(klass.endpoint_protected?).to eq(true)
+      end
+    end
   end
 
   context 'has_auth_scopes?' do
@@ -60,6 +76,13 @@ describe ::WineBouncer::AuthStrategies::Default do
     it 'returns false when the auth scopes contain a blank scope array' do
       context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { auth: { scopes: [] } } } }
+      klass.api_context = context_double
+      expect(klass.has_auth_scopes?).to eq(false)
+    end
+
+    it 'returns false when the only scope is false.' do
+      context_double = endpoint_double
+      allow(context_double).to receive(:options) { { route_options: { auth: { scopes: [false] } } } }
       klass.api_context = context_double
       expect(klass.has_auth_scopes?).to eq(false)
     end

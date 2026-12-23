@@ -106,7 +106,7 @@ describe Api::MountedDefaultApiUnderTest, type: :api do
 
     context 'without parameters' do
       it 'accepts tokens with default scopes' do
-        get '/swagger_api/oauth2_dsl_default_scopes', nil, 'HTTP_AUTHORIZATION' => "Bearer #{token.token}"
+        get '/default_api/oauth2_dsl_default_scopes', nil, 'HTTP_AUTHORIZATION' => "Bearer #{token.token}"
         expect(last_response.status).to eq(200)
         json = JSON.parse(last_response.body)
         expect(json).to have_key('hello')
@@ -161,6 +161,20 @@ describe Api::MountedDefaultApiUnderTest, type: :api do
 
       it 'raises an error scope does not match any of the scopes' do
         expect { get '/default_api/oauth2_dsl_multiple_scopes' }.to raise_exception(WineBouncer::Errors::OAuthUnauthorizedError)
+      end
+    end
+
+    context 'public endpoint' do
+      it 'allows to call an unprotected endpoint without token' do
+        get '/default_api/unprotected_endpoint'
+        expect(last_response.status).to eq(200)
+        expect(JSON.parse(last_response.body)).to eq('hello' => 'public oauth2 dsl')
+      end
+
+      it 'allows to call an unprotected endpoint with token' do
+        get '/default_api/unprotected_endpoint', nil, 'HTTP_AUTHORIZATION' => "Bearer #{token.token}"
+        expect(last_response.status).to eq(200)
+        expect(JSON.parse(last_response.body)).to eq('hello' => 'public oauth2 dsl')
       end
     end
   end

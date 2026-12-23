@@ -138,6 +138,22 @@ describe Api::MountedProtectedApiUnderTest, type: :api do
       end
     end
 
+    context 'with nil' do
+      it 'allows to call an endpoint with default scopes' do
+        get '/protected_api/oauth2_dsl_nil_scope', nil, 'HTTP_AUTHORIZATION' => "Bearer #{token.token}"
+        expect(last_response.status).to eq(200)
+        expect(JSON.parse(last_response.body)).to eq('hello' => 'nil oauth2 dsl')
+      end
+
+      it 'raises an error when it is called without token' do
+        expect { get '/protected_api/oauth2_dsl_nil_scope' }.to raise_exception(WineBouncer::Errors::OAuthUnauthorizedError)
+      end
+
+      it 'raises an error when token scopes are not default scopes' do
+        expect { get '/protected_api/oauth2_dsl_nil_scope', nil, 'HTTP_AUTHORIZATION' => "Bearer #{custom_scope.token}" }.to raise_exception(WineBouncer::Errors::OAuthForbiddenError)
+      end
+    end
+
     context 'custom scopes' do
       it 'protects endpoints with custom scopes' do
         get '/protected_api/oauth2_dsl_custom_scope', nil, 'HTTP_AUTHORIZATION' => "Bearer #{custom_scope.token}"
