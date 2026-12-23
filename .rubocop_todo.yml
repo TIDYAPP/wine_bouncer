@@ -12,7 +12,7 @@ Metrics/AbcSize:
 
 # Offense count: 164
 # Configuration parameters: AllowURI, URISchemes.
-Metrics/LineLength:
+Layout/LineLength:
   Max: 198
 
 # Offense count: 1
@@ -21,7 +21,7 @@ Metrics/MethodLength:
   Max: 32
 
 # Offense count: 1
-Style/AccessorMethodName:
+Naming/AccessorMethodName:
   Exclude:
     - 'lib/wine_bouncer/oauth2.rb'
 
@@ -33,7 +33,7 @@ Style/BlockComments:
 
 # Offense count: 1
 # Cop supports --auto-correct.
-Style/CommentIndentation:
+Layout/CommentIndentation:
   Exclude:
     - 'spec/rails_helper.rb'
 
@@ -67,7 +67,7 @@ Style/DoubleNegation:
 # Offense count: 4
 # Cop supports --auto-correct.
 # Configuration parameters: EnforcedStyle, SupportedStyles.
-Style/EmptyLinesAroundModuleBody:
+Layout/EmptyLinesAroundModuleBody:
   Exclude:
     - 'lib/wine_bouncer/configuration.rb'
     - 'spec/dummy/app/api/default_api.rb'
@@ -77,7 +77,7 @@ Style/EmptyLinesAroundModuleBody:
 # Offense count: 14
 # Cop supports --auto-correct.
 # Configuration parameters: AllowForAlignment.
-Style/ExtraSpacing:
+Layout/ExtraSpacing:
   Exclude:
     - 'spec/dummy/bin/rails'
     - 'spec/dummy/config.ru'
@@ -93,7 +93,7 @@ Style/GuardClause:
 # Offense count: 3
 # Cop supports --auto-correct.
 # Configuration parameters: Width.
-Style/IndentationWidth:
+Layout/IndentationWidth:
   Exclude:
     - 'lib/wine_bouncer/auth_methods/auth_methods.rb'
     - 'lib/wine_bouncer/auth_strategies/default.rb'
@@ -101,7 +101,7 @@ Style/IndentationWidth:
 
 # Offense count: 7
 # Cop supports --auto-correct.
-Style/LeadingCommentSpace:
+Layout/LeadingCommentSpace:
   Exclude:
     - 'lib/wine_bouncer/oauth2.rb'
     - 'spec/dummy/config/environments/test.rb'
@@ -126,7 +126,7 @@ Style/MethodDefParentheses:
 # Offense count: 2
 # Cop supports --auto-correct.
 # Configuration parameters: EnforcedStyle, SupportedStyles.
-Style/MultilineOperationIndentation:
+Layout/MultilineOperationIndentation:
   Enabled: false
 
 # Offense count: 1
@@ -164,7 +164,7 @@ Style/SignalException:
 
 # Offense count: 1
 # Cop supports --auto-correct.
-Style/SpaceAfterComma:
+Layout/SpaceAfterComma:
   Exclude:
     - 'spec/lib/wine_bouncer/auth_strategies/swagger_spec.rb'
 
@@ -177,6 +177,6 @@ Style/SymbolProc:
 
 # Offense count: 1
 # Cop supports --auto-correct.
-Style/UnneededPercentQ:
+Style/RedundantPercentQ:
   Exclude:
     - 'wine_bouncer.gemspec'

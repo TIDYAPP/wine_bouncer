@@ -1,0 +1,8 @@
+--dir
+.
+--ignore=/.bundle/
+--ignore=/spec/
+--ignore=/tmp/
+--ignore=/vendor/
+--parser=prism
+--typed-super=true

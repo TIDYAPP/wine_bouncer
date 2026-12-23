@@ -1,26 +1,33 @@
+# typed: strong
 # frozen_string_literal: true
 
 module WineBouncer
   module AuthStrategies
     class Default < ::WineBouncer::BaseStrategy
+      sig { override.returns(T::Boolean) }
       def endpoint_protected?
         !!endpoint_authorizations
       end
 
+      sig { override.returns(T::Boolean) }
       def has_auth_scopes?
-        !!endpoint_authorizations &&
-            endpoint_authorizations.key?(:scopes) &&
-            !endpoint_authorizations[:scopes].empty?
+        authorizations = endpoint_authorizations
+        !!authorizations &&
+            authorizations.key?(:scopes) &&
+            !T.cast(authorizations[:scopes], ScopeList).empty?
       end
 
+      sig { override.returns(T::Array[Symbol]) }
       def auth_scopes
-        endpoint_authorizations[:scopes].map(&:to_sym)
+        authorizations = T.cast(endpoint_authorizations, T::Hash[T.untyped, T.untyped])
+        T.cast(authorizations[:scopes], NamedScopeList).map(&:to_sym)
       end
 
       private
 
+      sig { returns(T.nilable(T.any(FalseClass, T::Hash[T.untyped, T.untyped]))) }
       def endpoint_authorizations
-          api_context.options[:route_options][:auth]
+          T.cast(route_options[:auth], T.nilable(T.any(FalseClass, T::Hash[T.untyped, T.untyped])))
       end
     end
   end

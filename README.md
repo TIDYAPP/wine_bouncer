@@ -28,7 +28,7 @@ Table of Contents
 
 
 ## Requirements
-- Ruby > 2.1
+- Ruby >= 3.0
 - Doorkeeper > 1.4.0 and < 5
 - Grape > 0.10 and < 1.2
 
@@ -228,13 +228,21 @@ A full working sample app (or starter template) can be found at [grape-doorkeepe
 
 Since we want the gem tested against several rails versions we use the same way to prepare our development environment as Doorkeeper.
 
-To install the development environment for rails 4.2.6, you can also specify a different rails version to test against.
+Development needs Ruby 3.2 or newer. The `Gemfile` has the default versions of rails, grape and doorkeeper. You can specify a different version to test against, for example grape 2.4.0.
 
-`rails=4.2.6 bundle install`
+`grape=2.4.0 bundle install`
 
 To run the specs.
 
-`rails=4.2.6 bundle exec rake`
+`grape=2.4.0 bundle exec rake`
+
+The gem is typed with [Sorbet](https://sorbet.org). To check the types, and that every file keeps its `typed:` level.
+
+`bundle exec srb tc`
+
+`bundle exec rubocop --only Sorbet`
+
+After you update a dependency, `bundle exec tapioca gem` updates its type definitions in `sorbet/rbi/gems`.
 
 ## Contributing
 

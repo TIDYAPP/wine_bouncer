@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (Ruby ${{ matrix.ruby }})
+    # This repository is public: pull requests from forks must not run on our own runners.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: runs-on=${{ github.run_id }}-${{ strategy.job-index }}/cpu=2/ram=4+8/family=c8g+m8g+c7g+m7g/image=ubuntu24-full-arm64/spot=pco
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.3.9', '4.0.10']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+
+      - name: Typecheck
+        run: bundle exec srb tc
+
+      # Only the Sorbet cops, which keep every file at its `typed:` level.
+      - name: Sorbet cops
+        run: bundle exec rubocop --no-parallel --only Sorbet
+
+      - name: Duplicate shims
+        run: bundle exec tapioca check-shims --workers=1
+
+      - name: Specs
+        run: bundle exec rspec

@@ -12,14 +12,14 @@ describe ::WineBouncer::AuthStrategies::Swagger do
 
   context 'endpoint_authorizations' do
     it 'returns the auth key of the authentication hash.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { auth_context }
       klass.api_context = context_double
       expect(klass.send(:endpoint_authorizations)).to eq(scopes_map)
     end
 
     it 'returns nil when the authentication key has no hash key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { some: scopes_map } } }
       klass.api_context = context_double
       expect(klass.send(:endpoint_authorizations)).to eq(nil)
@@ -28,14 +28,14 @@ describe ::WineBouncer::AuthStrategies::Swagger do
 
   context 'has_authorizations?' do
     it 'returns true when it has an authentication hash.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { auth_context }
       klass.api_context = context_double
       expect(klass.send(:has_authorizations?)).to eq(true)
     end
 
     it 'returns false when there is no authentication key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { some: scopes_map } } }
       klass.api_context = context_double
       expect(klass.send(:has_authorizations?)).to eq(false)
@@ -44,14 +44,14 @@ describe ::WineBouncer::AuthStrategies::Swagger do
 
   context 'authorization_type_oauth2' do
     it 'returns the scopes.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { auth_context }
       klass.api_context = context_double
       expect(klass.send(:authorization_type_oauth2)).to eq(scopes)
     end
 
     it 'returns nil when there is no oauth2 key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { authorizations: { no_oauth: scopes } } } }
       klass.api_context = context_double
       expect(klass.send(:authorization_type_oauth2)).to eq(nil)
@@ -60,44 +60,54 @@ describe ::WineBouncer::AuthStrategies::Swagger do
 
   context 'endpoint_protected?' do
     it 'returns true when the context has the auth key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { auth_context }
       klass.api_context = context_double
       expect(klass.endpoint_protected?).to eq(true)
     end
 
     it 'returns false when the context has no auth key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { some: scopes_map } } }
       klass.api_context = context_double
       expect(klass.endpoint_protected?).to eq(false)
     end
   end
 
+  context 'when oauth2 is false' do
+    it 'does not protect the endpoint' do
+      context_double = endpoint_double
+      allow(context_double).to receive(:options) { { route_options: { authorizations: { oauth2: false } } } }
+      klass.api_context = context_double
+      expect(klass.endpoint_protected?).to eq(false)
+      expect(klass.has_auth_scopes?).to eq(false)
+    end
+  end
+
   context 'has_auth_scopes?' do
     it 'returns true when the context has the auth key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { auth_context }
       klass.api_context = context_double
       expect(klass.has_auth_scopes?).to eq(true)
     end
 
     it 'returns false when the context has no authorizations key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { some: scopes_map } } }
       klass.api_context = context_double
       expect(klass.has_auth_scopes?).to eq(false)
     end
 
     it 'returns false when the context has no oauth2 key.' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { authorizations: { no_oauth: scopes } } } }
       klass.api_context = context_double
       expect(klass.has_auth_scopes?).to eq(false)
     end
 
     it 'returns false when the auth scopes contain a blank scope array' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { { route_options: { authorizations: { oauth2: [] } } } }
       klass.api_context = context_double
       expect(klass.has_auth_scopes?).to eq(false)
@@ -106,7 +116,7 @@ describe ::WineBouncer::AuthStrategies::Swagger do
 
   context 'auth_scopes' do
     it 'returns an array of scopes' do
-      context_double = double()
+      context_double = endpoint_double
       allow(context_double).to receive(:options) { auth_context }
       klass.api_context = context_double
       expect(klass.auth_scopes).to eq([:private, :public])

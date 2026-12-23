@@ -2,22 +2,64 @@
 
 inherit_from: .rubocop_todo.yml
 
+plugins:
+  - rubocop-sorbet
+
 AllCops:
+  NewCops: disable
   Exclude:
     - 'vendor/**/*'
     - 'spec/fixtures/**/*'
     - 'spec/dummy/**/*'
+    - 'sorbet/rbi/gems/**/*'
 
 Metrics/BlockLength:
   Exclude:
     - spec/**/*
 
-LineLength:
+Layout/LineLength:
   Exclude:
     - spec/**/*
 
-StringLiterals:
+Style/StringLiterals:
   Enabled: false
 
-TrailingBlankLines:
+Layout/TrailingEmptyLines:
   Enabled: true
+
+# Sorbet
+#
+# CI runs only these cops: rubocop --only Sorbet (see .github/workflows/ci.yml).
+
+# The ratchet: every file but the specs is `# typed: strong`, and can't go back. A file that Sorbet can't check at that
+# level is excluded here, is `# typed: strict` and says why in a `# Not strong:` comment. StrictSigil still holds it.
+Sorbet/StrongSigil:
+  Enabled: true
+  Include:
+    - '**/*.rb'
+  Exclude:
+    - 'spec/**/*'
+    - 'vendor/**/*'
+    # Sorbet can't type a splat of unknown size.
+    - 'lib/wine_bouncer/oauth2.rb'
+
+Sorbet/StrictSigil:
+  Enabled: true
+  Include:
+    - '**/*.rb'
+  Exclude:
+    - 'spec/**/*'
+    - 'vendor/**/*'
+
+Sorbet/ForbidTUnsafe:
+  Enabled: true
+
+Sorbet/ForbidIncludeConstLiteral:
+  Enabled: true
+
+Sorbet/ForbidSuperclassConstLiteral:
+  Enabled: true
+
+# Sorbet doesn't read the specs, the Gemfile, the Rakefile or the gemspec, so they need no sigil.
+Sorbet/FalseSigil:
+  Enabled: false

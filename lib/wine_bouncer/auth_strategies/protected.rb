@@ -1,42 +1,55 @@
+# typed: strong
 # frozen_string_literal: true
 
 module WineBouncer
   module AuthStrategies
     class Protected < WineBouncer::BaseStrategy
+      sig { override.returns(T::Boolean) }
       def endpoint_protected?
         has_authorizations?
       end
 
+      sig { override.returns(T.nilable(T::Boolean)) }
       def has_auth_scopes?
-        endpoint_authorizations &&
-          endpoint_authorizations.key?(:scopes) &&
-          endpoint_authorizations[:scopes].any?
+        authorizations = endpoint_authorizations
+        authorizations &&
+          authorizations.key?(:scopes) &&
+          T.cast(authorizations[:scopes], ScopeList).any?
       end
 
+      sig { override.returns(T::Array[Symbol]) }
       def auth_scopes
-        endpoint_authorizations[:scopes].map(&:to_sym)
+        authorizations = T.cast(endpoint_authorizations, T::Hash[T.untyped, T.untyped])
+        T.cast(authorizations[:scopes], NamedScopeList).map(&:to_sym)
       end
 
       private
 
+      sig { returns(T::Boolean) }
       def nil_authorizations?
         endpoint_authorizations.nil?
       end
 
       # returns true if an authorization hash has been found
       # First it checks for the old syntax, then for the new.
+      sig { returns(T::Boolean) }
       def has_authorizations?
         (nil_authorizations? || !!endpoint_authorizations) && scope_keys?
       end
 
       # if false or nil scopes are entered the authorization should be skipped.
       # nil_authorizations? is used to check against the legacy hash.
+      sig { returns(T::Boolean) }
       def scope_keys?
-        nil_authorizations? || endpoint_authorizations[:scopes] != [false]
+        return true if nil_authorizations?
+
+        authorizations = T.cast(endpoint_authorizations, T::Hash[T.untyped, T.untyped])
+        T.cast(authorizations[:scopes], T.nilable(ScopeList)) != [false]
       end
 
+      sig { returns(T.nilable(T.any(FalseClass, T::Hash[T.untyped, T.untyped]))) }
       def endpoint_authorizations
-        api_context.options[:route_options][:auth]
+        T.cast(route_options[:auth], T.nilable(T.any(FalseClass, T::Hash[T.untyped, T.untyped])))
       end
     end
   end
